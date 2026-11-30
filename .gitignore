@@ -26,3 +26,5 @@ crash.*.log
 .vscode/
 
 data/
+
+*.lock
