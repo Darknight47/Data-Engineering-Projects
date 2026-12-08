@@ -87,6 +87,42 @@ bronze_data = [
                                     "WGS84": "POINT (18.12303 59.30902)",
                                     "SWEREF99TM": "POINT (677773 6578630)"
                                 }
+                            }, # This is a second traffic flow record for the same site, with different values.
+                            {
+                                "SiteId": 40,
+                                "MeasurementTime": "2026-11-26T17:02:00.000+01:00",
+                                "ModifiedTime": "2026-11-26T17:02:08.315Z",
+                                "VehicleType": "anyVehicle",
+                                "VehicleFlowRate": 1200,
+                                "AverageVehicleSpeed": 65.5,
+                                "MeasurementOrCalculationPeriod": 60,
+                                "MeasurementSide": "eastBound",
+                                "SpecificLane": "lane1",
+                                "CountyNo": 1,
+                                "RegionId": 3,
+                                "Deleted": False,
+                                "Geometry": {
+                                    "WGS84": "POINT (18.12303 59.30902)",
+                                    "SWEREF99TM": "..."
+                                }
+                            }, # This is a third traffic flow record for the same site, but marked as deleted.
+                            {
+                                "SiteId": 40,
+                                "MeasurementTime": "2026-11-26T17:03:00.000+01:00",
+                                "ModifiedTime": "2026-11-26T17:03:08.315Z",
+                                "VehicleType": "anyVehicle",
+                                "VehicleFlowRate": 900,
+                                "AverageVehicleSpeed": 50.0,
+                                "MeasurementOrCalculationPeriod": 60,
+                                "MeasurementSide": "eastBound",
+                                "SpecificLane": "lane1",
+                                "CountyNo": 1,
+                                "RegionId": 3,
+                                "Deleted": True,
+                                "Geometry": {
+                                    "WGS84": "POINT (18.12303 59.30902)",
+                                    "SWEREF99TM": "COPY THE VALUE FROM AN EXISTING RECORD"
+                                }
                             }
                         ]
                     }

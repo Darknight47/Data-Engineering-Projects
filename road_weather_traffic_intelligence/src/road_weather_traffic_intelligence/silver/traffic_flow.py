@@ -11,6 +11,7 @@ why?
 - We can test it with small DataFrames without accessing Databricks storage.
 - The orchestration layer decides where Bronze data comes from.
 """
+# Transformation: converts Bronze data into Silver data.
 def transform_traffic_flow(bronze_df: DataFrame) -> DataFrame:
     traffic_flow_df = (
         bronze_df
