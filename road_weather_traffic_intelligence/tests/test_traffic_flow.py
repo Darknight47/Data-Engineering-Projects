@@ -3,7 +3,10 @@ import pytest
 from factories.traffic_flow import create_bronze_traffic_flow_df, create_empty_bronze_traffic_flow_df
 
 from road_weather_traffic_intelligence.silver.traffic_flow import transform_traffic_flow
-
+from road_weather_traffic_intelligence.silver.storage import (
+    validate_traffic_flow_source,
+)
+from pyspark.sql.functions import col, lit
 
 # ------------------------ Fixtures ------------------------
 @pytest.fixture
@@ -120,3 +123,27 @@ def test_transform_handles_empty_input(empty_traffic_flow_silver_df):
         "geometry_sweref99tm",
     ]
 
+def test_validate_traffic_flow_accepts_valid_source(traffic_flow_silver_df):
+    validate_traffic_flow_source(traffic_flow_silver_df)
+
+
+def test_validate_traffic_flow_rejects_duplicate_keys(traffic_flow_silver_df):
+    duplicate_row = (
+        traffic_flow_silver_df
+        .filter(col("vehicle_flow_rate") == 1080)
+        .withColumn("vehicle_flow_rate", lit(999))
+    )
+
+    duplicate_source = traffic_flow_silver_df.unionByName(duplicate_row)
+
+    with pytest.raises(ValueError, match="duplicate natural keys"):
+        validate_traffic_flow_source(duplicate_source)
+
+def test_validate_traffic_flow_rejects_null_keys(traffic_flow_silver_df):
+    invalid_source = traffic_flow_silver_df.withColumn(
+        "vehicle_type",
+        lit(None).cast("string")
+    )
+
+    with pytest.raises(ValueError, match="NULL values"):
+        validate_traffic_flow_source(invalid_source)
