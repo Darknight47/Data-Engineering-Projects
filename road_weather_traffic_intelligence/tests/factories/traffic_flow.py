@@ -125,9 +125,32 @@ bronze_data = [
                                 }
                             }
                         ]
+                    },
+                    {
+                        "TrafficFlow": [
+                            {
+                                "SiteId": 40,
+                                "MeasurementTime": "2026-11-26T17:04:00.000+01:00",
+                                "ModifiedTime": "2026-11-26T16:04:08.315Z",
+                                "VehicleType": "anyVehicle",
+                                "VehicleFlowRate": 1500,
+                                "AverageVehicleSpeed": 70.0,
+                                "MeasurementOrCalculationPeriod": 60,
+                                "MeasurementSide": "eastBound",
+                                "SpecificLane": "lane1",
+                                "CountyNo": 1,
+                                "RegionId": 3,
+                                "Deleted": False,
+                                "Geometry": {
+                                    "WGS84": "POINT (18.12303 59.30902)",
+                                    "SWEREF99TM": "COPY YOUR EXISTING VALUE"
+                                }
+                            }
+                        ]
                     }
                 ]
             }
+
         }
     }
 ]
@@ -137,3 +160,6 @@ def create_bronze_traffic_flow_df(spark):
         bronze_data,
         schema=bronze_schema
     )
+
+def create_empty_bronze_traffic_flow_df(spark):
+    return spark.createDataFrame([], schema=bronze_schema)
