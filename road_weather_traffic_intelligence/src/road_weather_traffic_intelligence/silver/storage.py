@@ -42,6 +42,34 @@ def validate_traffic_flow_source(df: DataFrame) -> None:
             "TrafficFlow source contains duplicate natural keys."
         )
 
+def validate_traffic_flow_target(spark, table_name: str) -> None:
+
+    target_df = spark.read.table(table_name)
+
+    # Check for NULL values in natural-key columns
+    null_condition = " OR ".join(
+        [f"{key} IS NULL" for key in TRAFFIC_FLOW_KEYS]
+    )
+
+    null_keys = target_df.filter(null_condition)
+
+    if null_keys.limit(1).count() > 0:
+        raise ValueError(
+            "TrafficFlow target contains NULL values in natural-key columns."
+        )
+
+    # Check for duplicate natural keys
+    duplicate_keys = (
+        target_df.groupBy(*TRAFFIC_FLOW_KEYS)
+        .count()
+        .filter(col("count") > 1)
+    )
+
+    if duplicate_keys.limit(1).count() > 0:
+        raise ValueError(
+            "TrafficFlow target contains duplicate natural keys."
+        )
+
 def write_traffic_flow(
         spark, 
         df: DataFrame, 
@@ -58,6 +86,8 @@ def write_traffic_flow(
             .saveAsTable(table_name)
         )
         return
+
+    validate_traffic_flow_target(spark, table_name)
 
     target = DeltaTable.forName(spark, table_name)
 
